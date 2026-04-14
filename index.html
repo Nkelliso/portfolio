@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nathan KM — Geospatial Analysis Portfolio</title>
+  <title>Nathan Kellison-Miller — Geospatial Analysis Portfolio</title>
   <meta name="description" content="Civil engineering student specializing in GIS-based site planning, infrastructure mapping, and land use analysis. ArcGIS Pro, QGIS, HydroCAD.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,14 +15,14 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="site-logo">Nathan <span>KM</span></a>
+      <a href="index.html" class="site-logo">Nathan Kellison-Miller</a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" id="mainNav">
-        <a href="#projects" class="active">Projects</a>
+        <a href="#projects" class="active">Portfolio</a>
+        <a href="resume.pdf">Resume</a>
         <a href="#contact">Contact</a>
-        <a href="https://github.com/Nkelliso" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-overlay" id="navOverlay"></div>
     </div>
@@ -30,13 +30,22 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="container hero-content">
-      <h1>Nathan KM</h1>
-      <p class="subtitle">Geospatial Analysis &amp; Civil Engineering</p>
-      <p class="bio">Civil engineering student with 2 years of GIS experience focused on solving real-world planning and infrastructure challenges. Proficient in ArcGIS Pro and QGIS, with hands-on project work including site planning, land use analysis, and infrastructure mapping through coursework and community projects like UVM Engineers Without Borders.</p>
-      <div class="cta-row">
-        <a href="#projects" class="btn-primary">View Projects</a>
-        <a href="mailto:Nkelliso@uvm.edu" class="btn-outline">Get in Touch</a>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Hello, I'm Nathan!</h1>
+          <p class="subtitle">Geospatial Analysis &amp; Civil Engineering</p>
+          <p class="bio">Civil engineering student with 2 years of GIS experience focused on solving real-world planning and infrastructure challenges. Proficient in ArcGIS Pro and QGIS, with hands-on project work including site planning, land use analysis, and infrastructure mapping through coursework and community projects like UVM Engineers Without Borders.</p>
+          <div class="cta-row">
+            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="mailto:Nkelliso@uvm.edu" class="btn-outline">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="profile-placeholder" aria-label="Profile photo placeholder — photo coming soon">
+            <span>NK</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -44,7 +53,7 @@
   <!-- PROJECTS -->
   <section class="projects-section" id="projects">
     <div class="container">
-      <h2 class="section-heading">Projects</h2>
+      <h2 class="section-heading">Portfolio</h2>
       <p class="section-subheading">GIS analysis, hydraulic modeling, and infrastructure planning</p>
       <div class="project-grid" id="projectGrid"></div>
     </div>
@@ -52,14 +61,17 @@
 
   <!-- FOOTER / CONTACT -->
   <footer class="site-footer" id="contact">
-    <div class="container footer-inner">
-      <div class="footer-info">
-        <strong>Nathan KM</strong> &mdash; Nkelliso@uvm.edu
-      </div>
-      <div class="footer-links">
-        <a href="mailto:Nkelliso@uvm.edu">Email</a>
-        <a href="https://www.linkedin.com/in/nathankmiller/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/Nkelliso" target="_blank" rel="noopener">GitHub</a>
+    <div class="container">
+      <div class="footer-content">
+        <p class="footer-name">Nathan Kellison-Miller</p>
+        <p class="footer-degree">Civil Engineering, University of Vermont</p>
+        <p class="footer-connect">Let's Connect!</p>
+        <div class="footer-links">
+          <a href="mailto:Nkelliso@uvm.edu">Email</a>
+          <a href="https://www.linkedin.com/in/nathankmiller/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Nkelliso" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Nathan Kellison-Miller</p>
       </div>
     </div>
   </footer>
@@ -93,7 +105,6 @@
         if (target) {
           e.preventDefault();
           target.scrollIntoView({ behavior: 'smooth' });
-          // Close mobile nav if open
           nav.classList.remove('open');
           overlay.classList.remove('show');
         }
