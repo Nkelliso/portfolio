@@ -25,7 +25,7 @@ const projects = [
     date: "May 2026",
     status: "In Progress — Refining hydraulic modeling",
     location: "Western Rwanda",
-    thumbnail: "images/rwanda-pipeline-thumb.png",
+    thumbnail: "images/rwanda%203d%20pipeline%20.png",
     summary: "Surveyed and modeled a water pipeline distribution and chlorination system for a remote school in western Rwanda, integrating elevation data for hydraulic analysis and stakeholder presentation.",
     description: [
       "Designed and modeled a complete water pipeline distribution and chlorination system for a remote school in western Rwanda as part of UVM Engineers Without Borders. The project required field surveying to collect accurate topographic and infrastructure data, which was used to develop both proposed and final pipeline routes.",
@@ -40,9 +40,13 @@ const projects = [
       "Hydraulic modeling ongoing for construction-ready deliverables"
     ],
     images: [
-      { src: "images/rwanda-pipeline-overview.png", alt: "Full pipeline route overview map" },
-      { src: "images/rwanda-pipeline-3d.png", alt: "3D elevation view of pipeline system" },
-      { src: "images/rwanda-pipeline-section.png", alt: "Pipeline section detail with tapstands and tanks" }
+      { src: "images/rwanda%203d%20pipeline%20.png", alt: "3D pipeline route visualization" }
+    ],
+    documents: [
+      { name: "Kajinge Pipeline Layout", src: "images/Kajinge_Pipeline_Layout.pdf" },
+      { name: "Lower Kajinge Pipeline", src: "images/LowerKajingePipeline.pdf" },
+      { name: "Middle Pipeline Layout", src: "images/Middle_Pipeline_Layout.pdf" },
+      { name: "Upper Pipeline Layout (Final)", src: "images/Upper_Layout_Final.pdf" }
     ]
   },
   {
@@ -52,7 +56,7 @@ const projects = [
     date: "May 2025",
     status: "Completed",
     location: "University of Vermont Campus",
-    thumbnail: "images/uvm-elevation-thumb.png",
+    thumbnail: "images/surveying_dem_points.png",
     summary: "Aggregated GPS survey data to build a kriging-interpolated digital elevation model (DEM) for construction planning and field examination at UVM.",
     description: [
       "Collected and aggregated GPS elevation data using professional surveying equipment to build an accurate terrain model of a UVM campus field. The goal was to produce a reliable digital elevation model (DEM) that could support construction planning and site examination decisions.",
@@ -67,8 +71,8 @@ const projects = [
       "Demonstrated survey-to-model GIS workflow"
     ],
     images: [
-      { src: "images/uvm-elevation-3d.png", alt: "3D digital elevation model visualization" },
-      { src: "images/uvm-elevation-2d.png", alt: "2D plan-view elevation map" }
+      { src: "images/Contours.jpg", alt: "Topographic contour map generated from digital elevation model" },
+      { src: "images/surveying_dem_points.png", alt: "GPS survey data points collected on UVM campus field" }
     ]
   },
   {
@@ -78,7 +82,7 @@ const projects = [
     date: "November 2025",
     status: "Completed",
     location: "University of Vermont Campus",
-    thumbnail: "images/uvm-runoff-thumb.png",
+    thumbnail: "images/LayoutP.jpg",
     summary: "Created a runoff coefficient overlay in ArcGIS Pro to quantify stormwater runoff and assess environmental and water damage risk for a section of UVM's campus.",
     description: [
       "Developed a stormwater runoff analysis for a section of UVM's campus using ArcGIS Pro. The project aimed to quantify runoff volumes by calculating composite runoff coefficients across different land cover types — impervious surfaces, green space, rooftops, and paved areas.",
@@ -93,7 +97,12 @@ const projects = [
       "Quantified environmental and water damage risk"
     ],
     images: [
-      { src: "images/uvm-runoff-overlay.png", alt: "Runoff coefficient overlay map of UVM campus section" }
+      { src: "images/LayoutP.jpg", alt: "Runoff coefficient plan view overlay of UVM campus section" },
+      { src: "images/LayoutR.jpg", alt: "Stormwater runoff impact area map" },
+      { src: "images/Layouti.jpg", alt: "Land cover classification and composite runoff analysis" }
+    ],
+    documents: [
+      { name: "Runoff & Land Coverage Analysis", src: "images/runoff%20and%20land%20coverage.pdf" }
     ]
   }
 ];
@@ -150,9 +159,22 @@ function renderProjectDetail(containerId) {
     return;
   }
 
-  document.title = `${project.title} — Nathan KM Portfolio`;
+  document.title = `${project.title} — Nathan Kellison-Miller Portfolio`;
 
   const statusClass = project.status.toLowerCase().includes('in progress') ? 'status-active' : 'status-complete';
+
+  const documentsHTML = project.documents && project.documents.length ? `
+    <section class="detail-documents" aria-label="Project documents">
+      <h2>Project Documents</h2>
+      <div class="document-list">
+        ${project.documents.map(doc => `
+          <a href="${doc.src}" target="_blank" rel="noopener" class="document-link">
+            ${doc.name} &rarr;
+          </a>
+        `).join('')}
+      </div>
+    </section>
+  ` : '';
 
   container.innerHTML = `
     <article class="project-detail">
@@ -181,7 +203,7 @@ function renderProjectDetail(containerId) {
       </section>
 
       <section class="detail-gallery" aria-label="Project images">
-        <h2>Project Maps & Figures</h2>
+        <h2>Project Maps &amp; Figures</h2>
         <div class="gallery-grid">
           ${project.images.map(img => `
             <figure class="gallery-item">
@@ -196,5 +218,7 @@ function renderProjectDetail(containerId) {
           `).join('')}
         </div>
       </section>
+
+      ${documentsHTML}
     </article>`;
 }
